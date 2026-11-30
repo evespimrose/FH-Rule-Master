@@ -11,7 +11,7 @@
 반복돼도 해시별로 PNG 한 장과 노트 하나로 묶고 본문 원자가 링크함.
 
 --survey 를 주면 좌측 여백 마크의 고유 해시와 등장 문맥을 _survey/icons.md 에 적어 줌. 그 목록을 보고
-아래 ICON_NAMES 를 채우면 마크 노트가 뜻있는 이름을 갖음. 채우지 않으면 ICON_<해시8> 로 둠.
+아래 ICON_NAMES 를 채우면 마크 노트가 뜻있는 이름을 갖음. 채우지 않으면 ICON-<해시16> 로 둠.
 """
 import argparse
 import re
@@ -473,12 +473,18 @@ def build_gh(doc, survey=False):
             hub["atoms"].append({"kind": "P", "label": text, "text": text, "page": pno + 1, "sub": st["sub"],
                                  "icons": block_icons.get(obj[5], [])})
 
-    # 마크 이름을 정하고 PNG 를 씀 (해시 -> 뜻있는 이름 또는 ICON_<해시8>)
+    # 마크 이름을 정하고 PNG 를 씀 (해시 -> 뜻있는 이름 또는 ICON-<해시16>)
     order = sorted(icons.values(), key=lambda r: (r["page"], r["h"]))
-    for i, rec in enumerate(order, 1):
+    mark_ids = set()
+    for rec in order:
         nm = ICON_NAMES.get(rec["h"])
-        rec["title"] = f"마크: {nm}" if nm else f"마크 {rec['h'][:8]}"
-        rec["name"] = NAMES.make(f"ICON-{slug(nm, 24)}" if nm else f"ICON-{rec['h'][:8]}", "" if nm else f"{i:02d}")
+        base = f"ICON-{slug(nm, 24)}" if nm else f"ICON-{rec['h']}"
+        rec["id"], k = base, 2
+        while rec["id"] in mark_ids:
+            rec["id"], k = f"{base}-{k}", k + 1
+        mark_ids.add(rec["id"])
+        rec["title"] = f"마크: {nm}" if nm else f"마크 {rec['h']}"
+        rec["name"] = NAMES.make(rec["id"], "")
         save_png(OUT / "marks" / "images" / f"{rec['name']}.png", rec["pix"])
     by_hash = {r["h"]: r for r in order}
 
@@ -571,7 +577,7 @@ def build_gh(doc, survey=False):
             lines.append("- 쓰는 곳: " + ", ".join(link(n) for n in rec["uses"][:20])
                          + (f" 외 {len(rec['uses']) - 20}곳" if len(rec["uses"]) > 20 else ""))
         write(OUT / "marks" / f"{rec['name']}.md",
-              {"title": rec["title"], "id": rec["name"].split("_")[0], "type": "마크",
+              {"title": rec["title"], "id": rec["id"], "type": "마크",
                "source": f"{GH_DOC} p.{rec['page']}"}, "\n".join(lines))
 
     if survey:
@@ -763,10 +769,18 @@ SOLO_FIELD = re.compile(r"^(목표|필요\s*조건|도입부|결말|보상|특�
 def build_solo(doc):
     hubs, cur = [], None
 
+    ids = set()
+
     def new_hub(title, page):
         nonlocal cur
-        cur = {"id": f"GSO-{slug(title, 28).upper()}", "title": title,
-               "name": NAMES.make(f"GSO-{slug(title, 28).upper()}", title), "page": page, "atoms": []}
+        # 차례 쪽의 점선 줄(....3)은 본문 시나리오 번호(3)와 ID 가 겹치므로 따로 이름 붙임
+        leader = re.fullmatch(r"[.…·\s]+(\d+)", title)
+        base = f"GSO-TOC-{leader.group(1)}" if leader else f"GSO-{slug(title, 28).upper()}"
+        ident, k = base, 2
+        while ident in ids:
+            ident, k = f"{base}-{k}", k + 1
+        ids.add(ident)
+        cur = {"id": ident, "title": title, "name": NAMES.make(ident, title), "page": page, "atoms": []}
         hubs.append(cur)
 
     atom = [None]
@@ -1035,8 +1049,9 @@ def write_root(st, gh_roots):
               "## ID 규칙", "",
               "- GH-3-2: 룰북 3.2절 허브. GH-3-2-P05: 그 절의 다섯째 문단. T 는 표 행, F 는 그림",
               "- GHL-<묶음>-L07: 미니어처 밑판 라벨 일곱째. GAI-<문제>-A01: 몬스터 AI 정답",
-              "- GSO-<시나리오>-P03: 1인용 시나리오 문단. FHF-3-2-Q04: 프로스트헤이븐 FAQ 질의응답",
-              "- G2F-1-...: 글룸헤이븐 2판 FAQ. ICON-<이름>: 마크 노트", "",
+              "- GSO-<시나리오>-P03: 1인용 시나리오 문단. GSO-TOC-<쪽>: 시나리오 차례의 점선 줄 hub",
+              "- FHF-3-2-Q04: 프로스트헤이븐 FAQ 질의응답. G2F-1-...: 글룸헤이븐 2판 FAQ",
+              "- ICON-<이름>: 마크 노트. 이름을 아직 못 붙인 마크는 ICON-<해시16>", "",
               "## codegraph 사용", "",
               "이 폴더를 루트로 색인함. 루트의 .codegraphignore 가 마크다운만 남기므로 코드 노드가 0개가 되어 "
               "문서 링크 그래프(doc 노드와 doc_link 연결선)가 자동으로 만들어짐.", "",
