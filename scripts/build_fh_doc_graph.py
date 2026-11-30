@@ -148,6 +148,14 @@ class Names:
 NAMES = Names()
 
 
+def unique_id(base, used):
+    ident, k = base, 2
+    while ident in used:
+        ident, k = f"{base}-{k}", k + 1
+    used.add(ident)
+    return ident
+
+
 def write(path, front, body):
     path.parent.mkdir(parents=True, exist_ok=True)
     head = "\n".join(f"{k}: {yq(v)}" for k, v in front.items())
@@ -394,58 +402,88 @@ def gh_icon_boxes(page, header_y, footer_y):
 # 별도 텍스트 블록이라 문단에서 떨어져 나오므로 제자리에 {글자} 로 되돌리고, 글자 없는 아이콘 자리는 {icon} 으로 남김
 GAP_RUN = re.compile(r"[\N{EN SPACE}\N{EM SPACE}]+")
 CALLOUT_TEXT = re.compile(r"[A-Za-z0-9](?: [A-Za-z0-9])*")
+CALLOUT_MAX = 8
+INLINE_ICON_MIN, INLINE_ICON_MAX = 5, 40
+GAP_PAD = 4
 
 
-def callout_texts(page, boxes):
+def block_lines(boxes):
+    for b in boxes:
+        for li, ln in enumerate(b[4].split("\n")):
+            yield b[5], li, ln
+
+
+def line_gaps(ln, ws):
+    # 낱말 수가 words 와 다르면 짝이 안 맞으므로 건너뜀
+    toks = list(re.finditer(r"[^ ]+", ln))
+    if len(ws) != len(toks):
+        return []
+    rects = []
+    for m in GAP_RUN.finditer(ln):
+        w = ws[next(i for i, t in enumerate(toks) if t.start() <= m.start() < t.end())]
+        rects.append(pymupdf.Rect(w[0], w[1] - GAP_PAD, w[2], w[3] + GAP_PAD))
+    return rects
+
+
+def gap_rects(page, boxes):
     words = {}
     for w in page.get_text("words"):
         words.setdefault((w[5], w[6]), []).append(w)
-    pics = [pymupdf.Rect(d["rect"]) for d in page.get_drawings()] + \
-        [pymupdf.Rect(i["bbox"]) for i in page.get_image_info()]
-    centers = [pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)
-               for r in pics if 5 <= r.width <= 40 and 5 <= r.height <= 40]
     gaps = {}
-    for b in boxes:
-        for li, ln in enumerate(b[4].split("\n")):
-            toks = list(re.finditer(r"[^ ]+", ln))
-            ws = sorted(words.get((b[5], li), []), key=lambda w: w[7])
-            if len(ws) != len(toks):
-                continue
-            for gi, m in enumerate(GAP_RUN.finditer(ln)):
-                w = ws[next(i for i, t in enumerate(toks) if t.start() <= m.start() < t.end())]
-                gaps[(b[5], li, gi)] = pymupdf.Rect(w[0], w[1] - 4, w[2], w[3] + 4)
-    sitting = {}
+    for bn, li, ln in block_lines(boxes):
+        ws = sorted(words.get((bn, li), []), key=lambda w: w[7])
+        for gi, rect in enumerate(line_gaps(ln, ws)):
+            gaps[(bn, li, gi)] = rect
+    return gaps
+
+
+def gap_letters(boxes, gaps):
+    found = {}
     for b in boxes:
         s = b[4].strip()
-        if len(s) > 8 or not CALLOUT_TEXT.fullmatch(s):
+        if len(s) > CALLOUT_MAX or not CALLOUT_TEXT.fullmatch(s):
             continue
         pt = pymupdf.Point((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
         key = next((k for k, r in gaps.items() if k[0] != b[5] and r.contains(pt)), None)
         if key:
-            sitting.setdefault(key, []).append((b[0], s.split(), b[5]))
+            found.setdefault(key, []).append((b[0], s.split(), b[5]))
+    return found
+
+
+def fill_line(ln, bn, li, gaps, letters, centers):
+    parts, pos, used = [], 0, set()
+    for gi, m in enumerate(GAP_RUN.finditer(ln)):
+        key = (bn, li, gi)
+        if key in letters:
+            tok = " ".join("{%s}" % ch for _, chs, _ in sorted(letters[key]) for ch in chs)
+            used.update(n for _, _, n in letters[key])
+        elif key in gaps and any(gaps[key].contains(c) for c in centers):
+            tok = "{icon}"
+        else:
+            continue
+        nxt = ln[m.end():m.end() + 1]
+        parts += [ln[pos:m.start()], " " + tok + ("" if not nxt or nxt in ".,;:!?)" else " ")]
+        pos = m.end()
+    return "".join(parts) + ln[pos:], used
+
+
+def callout_texts(page, boxes):
     texts, taken = {}, set()
+    if not any(GAP_RUN.search(b[4]) for b in boxes):
+        return texts, taken
+    gaps = gap_rects(page, boxes)
+    letters = gap_letters(boxes, gaps)
+    pics = [pymupdf.Rect(d["rect"]) for d in page.get_drawings()] + \
+        [pymupdf.Rect(i["bbox"]) for i in page.get_image_info()]
+    centers = [pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2) for r in pics
+               if INLINE_ICON_MIN <= r.width <= INLINE_ICON_MAX and INLINE_ICON_MIN <= r.height <= INLINE_ICON_MAX]
     for b in boxes:
-        out, changed = [], False
-        for li, ln in enumerate(b[4].split("\n")):
-            parts, pos = [], 0
-            for gi, m in enumerate(GAP_RUN.finditer(ln)):
-                key, tok = (b[5], li, gi), ""
-                if key in sitting:
-                    tok = " ".join("{%s}" % ch for _, chs, _ in sorted(sitting[key]) for ch in chs)
-                elif key in gaps and any(gaps[key].contains(c) for c in centers):
-                    tok = "{icon}"
-                parts.append(ln[pos:m.start()])
-                if tok:
-                    nxt = ln[m.end():m.end() + 1]
-                    parts.append(" " + tok + ("" if not nxt or nxt in ".,;:!?)" else " "))
-                    taken.update(n for _, _, n in sitting.get(key, ()))
-                    changed = True
-                else:
-                    parts.append(m.group(0))
-                pos = m.end()
-            out.append("".join(parts) + ln[pos:])
-        if changed:
-            texts[b[5]] = "\n".join(out)
+        lines = b[4].split("\n")
+        filled = [fill_line(ln, b[5], li, gaps, letters, centers) for li, ln in enumerate(lines)]
+        if any(new != old for (new, _), old in zip(filled, lines)):
+            texts[b[5]] = "\n".join(new for new, _ in filled)
+            for _, used in filled:
+                taken |= used
     return texts, taken
 
 
@@ -534,7 +572,7 @@ def build_gh(doc, survey=False):
             base = join_lines(obj[4])
             if not base:
                 continue
-            text = join_lines(callouts.get(obj[5], obj[4]))
+            text = join_lines(callouts[obj[5]]) if obj[5] in callouts else base
             gone = obj[5] in taken
             if hub["num"] and obj[0] < page.rect.width * GH_LEFT \
                     and re.match(rf"^{re.escape(hub['num'])}(?:\.|\s|$)", base):
@@ -572,11 +610,7 @@ def build_gh(doc, survey=False):
     mark_ids = set()
     for rec in order:
         nm = ICON_NAMES.get(rec["h"])
-        base = f"ICON-{slug(nm, 24)}" if nm else f"ICON-{rec['h']}"
-        rec["id"], k = base, 2
-        while rec["id"] in mark_ids:
-            rec["id"], k = f"{base}-{k}", k + 1
-        mark_ids.add(rec["id"])
+        rec["id"] = unique_id(f"ICON-{slug(nm, 24)}" if nm else f"ICON-{rec['h']}", mark_ids)
         rec["title"] = f"마크: {nm}" if nm else f"마크 {rec['h']}"
         rec["name"] = NAMES.make(rec["id"], "")
         save_png(OUT / "marks" / "images" / f"{rec['name']}.png", rec["pix"])
@@ -872,10 +906,7 @@ def build_solo(doc):
         # 차례 쪽의 점선 줄(....3)은 본문 시나리오 번호(3)와 ID 가 겹치므로 따로 이름 붙임
         leader = re.fullmatch(r"[.…·\s]+(\d+)", title)
         base = f"GSO-TOC-{leader.group(1)}" if leader else f"GSO-{slug(title, 28).upper()}"
-        ident, k = base, 2
-        while ident in ids:
-            ident, k = f"{base}-{k}", k + 1
-        ids.add(ident)
+        ident = unique_id(base, ids)
         cur = {"id": ident, "title": title, "name": NAMES.make(ident, title), "page": page, "atoms": []}
         hubs.append(cur)
 
