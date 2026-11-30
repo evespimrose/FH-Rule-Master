@@ -55,8 +55,32 @@ FIG_MIN_W, FIG_MIN_H = 70, 50
 # 이 비율을 가로·세로 모두 넘는 그림은 쪽 바탕(배경)으로 봄. 그림이 아니라 바탕이므로 그림 후보에서 뺌
 FULL_PAGE = 0.9
 
-# 마크 해시 -> 영어 이름. --survey 로 낸 _survey/icons.md 를 보고 채움(예: "a1b2c3d4e5f60718": "bleed")
-ICON_NAMES = {}
+# 마크 해시 -> 영어 이름. --survey 로 낸 _survey/icons.md 를 보고 채움. 그림과 문맥으로 확인한 마크만 두고
+# 나머지(사진, 배경 조각)는 ICON-<해시16> 로 둠
+ICON_NAMES = {
+    "fff783c183c1c3cf": "six-elements",
+    "3c243c3c567e7e24": "body-slot",
+    "007e7e66647a7600": "rolling-modifier",
+    "007e7e7e687a7e00": "shuffle-symbol",
+    "01367c685e2e3820": "attack",
+    "3866daa5a55a6618": "target",
+    "00183c42423c1800": "poison",
+    "00183c6e463c1800": "pierce",
+    "00183c6e4e3c1800": "push",
+    "00183c7a723c1800": "pull",
+    "00183c7e7e3c1800": "add-target",
+    "1d1e3c666e3c1800": "immobilize",
+    "3838246666341800": "wound",
+    "0010707e7e020000": "any-element",
+    "00c2e0e0e0e0c200": "earth-light-dark",
+    "0253d20505434300": "fire-ice-air",
+    "003c7e7e7e7e7e00": "shield",
+    "3400287efe7e0000": "character-tokens",
+    "00083cfcbc3c0000": "summons-tracker",
+    "00183c7c3c3c0000": "enhancement-plus-one",
+    "00003c3d3c3c0000": "enhancement-plus-one",
+    "007e7e3e1e7e7e00": "qr-code",
+}
 
 
 # ---------- 공통 도구 ----------
