@@ -732,9 +732,7 @@ def build_ai(doc):
             save_png(OUT / "ai" / "images" / a["image"], doc[pno].get_pixmap(clip=r + (-2, -2, 2, 2), dpi=110))
     for h, a in flat:
         lines = [f"# {a['id']} {short(a['label'], 80)}", "",
-                 f"> {safe_md(short(a['text'], 100)) if a['text'] else '해당 문제의 그림'}", ""]
-        if a["text"] and "\n" in a["text"]:
-            lines += [safe_md(a["text"]), ""]
+                 f"> {safe_md(a['text']) if a['text'] else '해당 문제의 그림'}", ""]
         if a.get("image"):
             lines += [f"![{safe_md(short(a['label'], 60))}](../images/{a['image']})", ""]
         lines.append(f"- 유형: {KIND_NAME[a['kind']]}")
@@ -827,9 +825,7 @@ def build_solo(doc):
             save_png(OUT / "solo" / "images" / a["image"], doc[pno].get_pixmap(clip=r + (-2, -2, 2, 2), dpi=110))
     for h, a in flat:
         lines = [f"# {a['id']} {short(a['label'], 80)}", "",
-                 f"> {safe_md(short(a['text'], 100)) if a['text'] else '시나리오 지도 그림'}", ""]
-        if a["text"] and "\n" in a["text"]:
-            lines += [safe_md(a["text"]), ""]
+                 f"> {safe_md(a['text']) if a['text'] else '시나리오 지도 그림'}", ""]
         if a.get("image"):
             lines += [f"![{safe_md(short(a['label'], 60))}](../images/{a['image']})", ""]
         lines.append(f"- 유형: {KIND_NAME[a['kind']]}")
