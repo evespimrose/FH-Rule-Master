@@ -366,6 +366,65 @@ def gh_icon_boxes(page, header_y, footer_y):
     return cluster_boxes(boxes, gap=2)
 
 
+# PDF 는 문장 속 아이콘 자리를 EM/EN 공백으로 비우고 그 위에 아이콘을 얹음. 콜아웃(네모 안 글자)의 글자는
+# 별도 텍스트 블록이라 문단에서 떨어져 나오므로 제자리에 {글자} 로 되돌리고, 글자 없는 아이콘 자리는 {icon} 으로 남김
+GAP_RUN = re.compile(r"[\N{EN SPACE}\N{EM SPACE}]+")
+CALLOUT_TEXT = re.compile(r"[A-Za-z0-9](?: [A-Za-z0-9])*")
+
+
+def callout_texts(page, boxes):
+    words = {}
+    for w in page.get_text("words"):
+        words.setdefault((w[5], w[6]), []).append(w)
+    pics = [pymupdf.Rect(d["rect"]) for d in page.get_drawings()] + \
+        [pymupdf.Rect(i["bbox"]) for i in page.get_image_info()]
+    centers = [pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)
+               for r in pics if 5 <= r.width <= 40 and 5 <= r.height <= 40]
+    gaps = {}
+    for b in boxes:
+        for li, ln in enumerate(b[4].split("\n")):
+            toks = list(re.finditer(r"[^ ]+", ln))
+            ws = sorted(words.get((b[5], li), []), key=lambda w: w[7])
+            if len(ws) != len(toks):
+                continue
+            for gi, m in enumerate(GAP_RUN.finditer(ln)):
+                w = ws[next(i for i, t in enumerate(toks) if t.start() <= m.start() < t.end())]
+                gaps[(b[5], li, gi)] = pymupdf.Rect(w[0], w[1] - 4, w[2], w[3] + 4)
+    sitting = {}
+    for b in boxes:
+        s = b[4].strip()
+        if len(s) > 8 or not CALLOUT_TEXT.fullmatch(s):
+            continue
+        pt = pymupdf.Point((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+        key = next((k for k, r in gaps.items() if k[0] != b[5] and r.contains(pt)), None)
+        if key:
+            sitting.setdefault(key, []).append((b[0], s.split(), b[5]))
+    texts, taken = {}, set()
+    for b in boxes:
+        out, changed = [], False
+        for li, ln in enumerate(b[4].split("\n")):
+            parts, pos = [], 0
+            for gi, m in enumerate(GAP_RUN.finditer(ln)):
+                key, tok = (b[5], li, gi), ""
+                if key in sitting:
+                    tok = " ".join("{%s}" % ch for _, chs, _ in sorted(sitting[key]) for ch in chs)
+                elif key in gaps and any(gaps[key].contains(c) for c in centers):
+                    tok = "{icon}"
+                parts.append(ln[pos:m.start()])
+                if tok:
+                    nxt = ln[m.end():m.end() + 1]
+                    parts.append(" " + tok + ("" if not nxt or nxt in ".,;:!?)" else " "))
+                    taken.update(n for _, _, n in sitting.get(key, ()))
+                    changed = True
+                else:
+                    parts.append(m.group(0))
+                pos = m.end()
+            out.append("".join(parts) + ln[pos:])
+        if changed:
+            texts[b[5]] = "\n".join(out)
+    return texts, taken
+
+
 def build_gh(doc, survey=False):
     hubs = gh_outline(doc)
     marks, missing = gh_markers(doc, hubs)
@@ -405,6 +464,7 @@ def build_gh(doc, survey=False):
         tboxes = [pymupdf.Rect(t.bbox) for t in tabs]
         boxes = [b for b in page.get_text("blocks") if b[6] == 0 and b[3] > header_y and b[1] < footer_y]
         boxes = [b for b in boxes if not any(tb.contains(pymupdf.Rect(b[:4]).tl + (1, 1)) for tb in tboxes)]
+        callouts, taken = callout_texts(page, boxes)
         figs = figure_regions(page, header_y, footer_y, skip=tboxes)
 
         # 좌측 여백 마크를 가장 많이 겹치는 본문 블록에 붙임. 그 블록 글자를 마크 문맥으로 삼음
@@ -446,32 +506,42 @@ def build_gh(doc, survey=False):
             rect = pymupdf.Rect(obj[:4])
             if any(f.contains(rect.tl + (1, 1)) and f.contains(rect.br - (1, 1)) for f in figs):
                 continue
-            text = join_lines(obj[4])
-            if not text:
+            # 판단은 콜아웃을 되돌리기 전의 글(base, raw)로 해서 되돌린 뒤에도 원자 번호가 밀리지 않게 함
+            base = join_lines(obj[4])
+            if not base:
                 continue
+            text = join_lines(callouts.get(obj[5], obj[4]))
+            gone = obj[5] in taken
             if hub["num"] and obj[0] < page.rect.width * GH_LEFT \
-                    and re.match(rf"^{re.escape(hub['num'])}(?:\.|\s|$)", text):
+                    and re.match(rf"^{re.escape(hub['num'])}(?:\.|\s|$)", base):
                 continue
-            if re.match(r"^(?:Table|표)\s*[\dA-Z]+", text):
+            if re.match(r"^(?:Table|표)\s*[\dA-Z]+", base):
                 st["caption"] = text
                 continue
-            if re.match(r"^(?:Figure|그림)\s*[\dA-Z]+", text, re.I) and len(text) <= 90:
+            if re.match(r"^(?:Figure|그림)\s*[\dA-Z]+", base, re.I) and len(base) <= 90:
                 hub["atoms"].append({"kind": "F", "label": text, "text": text, "page": pno + 1,
                                      "sub": st["sub"], "region": None, "icons": []})
                 continue
             # 굵은 글씨만으로 된 짧은 줄은 소제목으로 봄
-            if bold.get(obj[5]) and len(text) <= 80 and not text.startswith(("-", "•")) and not text.endswith("."):
-                st["sub"] = text
+            if bold.get(obj[5]) and len(base) <= 80 and not base.startswith(("-", "•")) and not base.endswith("."):
+                if not gone:
+                    st["sub"] = text
                 continue
             prev = hub["atoms"][-1] if hub["atoms"] else None
             # 쪽 경계에서 끊긴 문장은 앞 원자에 이어 붙임
-            if prev and prev["kind"] == "P" and re.match(r"^[a-z(\[]", text) \
-                    and not re.search(r"[.!?:]$", prev["text"]):
-                prev["text"] = prev["label"] = prev["text"] + " " + text
+            if prev and prev["kind"] == "P" and re.match(r"^[a-z(\[]", base) \
+                    and not re.search(r"[.!?:]$", prev["raw"]):
+                prev["raw"] += " " + base
+                if not gone:
+                    if prev["gone"]:
+                        prev.update(text=text, label=text, gone=False)
+                    else:
+                        prev["text"] = prev["label"] = prev["text"] + " " + text
                 prev["icons"] = list(dict.fromkeys(prev["icons"] + block_icons.get(obj[5], [])))
                 continue
-            hub["atoms"].append({"kind": "P", "label": text, "text": text, "page": pno + 1, "sub": st["sub"],
-                                 "icons": block_icons.get(obj[5], [])})
+            # 문단 속으로 되돌린 콜아웃 글자 조각도 번호는 받고(ID 가 밀리지 않게) 노트는 안 씀
+            hub["atoms"].append({"kind": "P", "label": text, "text": text, "raw": base, "page": pno + 1,
+                                 "sub": st["sub"], "icons": block_icons.get(obj[5], []), "gone": gone})
 
     # 마크 이름을 정하고 PNG 를 씀 (해시 -> 뜻있는 이름 또는 ICON-<해시16>)
     order = sorted(icons.values(), key=lambda r: (r["page"], r["h"]))
@@ -488,13 +558,15 @@ def build_gh(doc, survey=False):
         save_png(OUT / "marks" / "images" / f"{rec['name']}.png", rec["pix"])
     by_hash = {r["h"]: r for r in order}
 
-    flat = [(h, a) for h in hubs for a in h["atoms"]]
     for h in hubs:
         counters = defaultdict(int)
         for a in h["atoms"]:
             counters[a["kind"]] += 1
             a["id"] = f"{h['id']}-{a['kind']}{counters[a['kind']]:02d}"
-            a["name"] = NAMES.make(a["id"], " ".join((a["label"] or a["text"]).split()[:8]))
+            if not a.get("gone"):
+                a["name"] = NAMES.make(a["id"], " ".join((a["label"] or a["text"]).split()[:8]))
+        h["atoms"] = [a for a in h["atoms"] if not a.get("gone")]
+    flat = [(h, a) for h in hubs for a in h["atoms"]]
     img_dir = OUT / "gh" / "images"
     for _, a in flat:
         if a.get("region"):
@@ -1045,9 +1117,11 @@ def write_root(st, gh_roots):
               "- 문단 원자는 원문 문단 하나, 표 행 원자는 표 한 행, 그림 원자는 그림과 그 그림 PNG 임.",
               "- 마크(상태·원소 아이콘)는 같은 모양이 여러 쪽에 반복돼도 해시별로 한 노트로 묶음.",
               "- FAQ 원자는 질의응답 한 벌(Q) 또는 목록의 최상위 항목 하나(I) 또는 문단 하나(P) 임.",
-              "- 인용(> 줄)은 원문 글자 그대로임. 원문 쪽 번호는 각 원자의 \"원문 N쪽\" 임.", "",
+              "- 인용(> 줄)은 원문 글자 그대로임. 문단 속 아이콘 자리만 콜아웃 글자({a}, {d} 따위)나 {icon} 으로 "
+              "표시함. 원문 쪽 번호는 각 원자의 \"원문 N쪽\" 임.", "",
               "## ID 규칙", "",
-              "- GH-3-2: 룰북 3.2절 허브. GH-3-2-P05: 그 절의 다섯째 문단. T 는 표 행, F 는 그림",
+              "- GH-3-2: 룰북 3.2절 허브. GH-3-2-P05: 그 절의 다섯째 문단. T 는 표 행, F 는 그림. "
+              "문단 속으로 합친 콜아웃 글자 조각의 번호는 비워 둠(P05 다음이 P07 일 수 있음)",
               "- GHL-<묶음>-L07: 미니어처 밑판 라벨 일곱째. GAI-<문제>-A01: 몬스터 AI 정답",
               "- GSO-<시나리오>-P03: 1인용 시나리오 문단. GSO-TOC-<쪽>: 시나리오 차례의 점선 줄 hub",
               "- FHF-3-2-Q04: 프로스트헤이븐 FAQ 질의응답. G2F-1-...: 글룸헤이븐 2판 FAQ",
