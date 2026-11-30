@@ -20,7 +20,7 @@ FENCE = re.compile(r"^```")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 KV = re.compile(r'^(\w+): "(.*)"$')
 WORD = re.compile(r"[A-Za-z가-힣]{4,}")
-# 인용이 이 길이 이하이고 4글자 넘는 낱말이 없으면 hex 지도 글자나 쪽 번호 같은 조각으로 봄
+# 인용이 이 길이 이하이고 4글자 이상인 낱말이 없으면 hex 지도 글자나 쪽 번호 같은 조각으로 봄
 FRAGMENT_MAX = 12
 
 # 상위 폴더 -> 문서 태그 (FAQ 폴더 이름은 build_faq 가 쓰는 pfx 소문자임)
