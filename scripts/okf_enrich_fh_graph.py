@@ -5,9 +5,9 @@ frontmatter 에 description(100자 이하), tags, resource(source 별칭)를 넣
 본문의 [[이름]] 을 상대 경로 마크다운 링크 [이름](경로.md) 로 바꿈.
 여러 번 돌려도 결과가 같음.
 
-build_fh_doc_graph.py 가 끝에서 okf_enrich_fh_graph.main(apply=True) 로 직접 부름.
+build_fh_doc_graph.py 가 끝에서 okf_enrich_fh_graph.main(apply=True, root=<--out 폴더>) 로 직접 부름.
 따로 돌릴 때: python scripts/okf_enrich_fh_graph.py [<그래프 폴더>] [--apply]
-  (폴더를 안 주면 build 와 같은 <프로젝트>/wiki 를 씀. --apply 없이 돌리면 바뀔 개수만 보여줌)
+  (폴더를 안 주면 <프로젝트>/wiki 를 씀. --apply 없이 돌리면 바뀔 개수만 보여줌)
 """
 import os
 import re
@@ -77,9 +77,10 @@ def convert_links(body, where, index, stats):
     return "\n".join(out)
 
 
-def main(apply=None):
+def main(apply=None, root=None):
     global ROOT
-    root = next((a for a in sys.argv[1:] if not a.startswith("-")), None)
+    if root is None:
+        root = next((a for a in sys.argv[1:] if not a.startswith("-")), None)
     if root:
         ROOT = Path(root).resolve()
     if apply is None:

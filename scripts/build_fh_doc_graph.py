@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """글룸헤이븐/프로스트헤이븐 규칙 원문을 codegraph docs 용 원자 노트 그래프로 분해함.
 
-사용법: python scripts/build_fh_doc_graph.py [--survey]
+사용법: python scripts/build_fh_doc_graph.py [--survey] [--out <폴더>]
 입력: raw/ 의 PDF 4종(GH 룰북, 미니어처 라벨, 몬스터 AI, 1인용 시나리오)과 FAQ 마크다운 2종
-산출: wiki/ 의 gh/, labels/, ai/, solo/, fhfaq/, gh2faq/, marks/, README.md, .codegraphignore
+산출: --out 폴더(기본 wiki/)의 gh/, labels/, ai/, solo/, fhf/, g2f/, marks/, README.md, .codegraphignore
+      위 일곱 하위 폴더는 돌릴 때마다 지우고 다시 만듦. 손으로 고친 노트가 있는 폴더를 --out 으로 주면 사라짐
 
 원문 글자와 그림·마크를 모두 담아 PDF 없이 읽히게 함. 원자 종류는 문단(P), 표 행(T), 그림(F),
 항목(I), 질의응답(Q), 정답(A), 해설(E), 마크(M) 임. 마크(상태·원소 아이콘)는 같은 모양이 여러 쪽에
@@ -12,6 +13,7 @@
 --survey 를 주면 좌측 여백 마크의 고유 해시와 등장 문맥을 _survey/icons.md 에 적어 줌. 그 목록을 보고
 아래 ICON_NAMES 를 채우면 마크 노트가 뜻있는 이름을 갖음. 채우지 않으면 ICON_<해시8> 로 둠.
 """
+import argparse
 import re
 import shutil
 import sys
@@ -1061,9 +1063,19 @@ def write_root(st, gh_roots):
         "# 폴더는 다시 포함해 하위 폴더의 .md까지 내려가게 함\n!*/\n# 마크다운만 다시 포함함\n!*.md\n", encoding="utf-8")
 
 
+def parse_args():
+    ap = argparse.ArgumentParser(description="규칙 원문을 원자 노트 그래프로 분해함")
+    ap.add_argument("--survey", action="store_true", help="마크 해시와 문맥을 _survey/icons.md 에 적음")
+    ap.add_argument("--out", type=Path, default=OUT, help="노트를 쓸 폴더 (기본: <프로젝트>/wiki)")
+    return ap.parse_args()
+
+
 def main():
+    global OUT
     sys.stdout.reconfigure(encoding="utf-8")
-    survey = "--survey" in sys.argv
+    args = parse_args()
+    OUT = args.out.resolve()
+    survey = args.survey
     for sub in ("gh", "labels", "ai", "solo", "fhf", "g2f", "marks"):
         shutil.rmtree(OUT / sub, ignore_errors=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -1081,7 +1093,7 @@ def main():
     write_root(st, gh_roots)
     sys.path.insert(0, str(Path(__file__).parent))
     import okf_enrich_fh_graph
-    okf_enrich_fh_graph.main(apply=True)
+    okf_enrich_fh_graph.main(apply=True, root=OUT)
     for k, v in st.items():
         print(k, {kk: (vv if not isinstance(vv, list) else len(vv)) for kk, vv in v.items()})
     print("GH 제목 위치를 못 찾은 절", len(st["gh"]["missing"]), st["gh"]["missing"][:20])
