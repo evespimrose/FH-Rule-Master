@@ -1052,6 +1052,13 @@ def write_root(st, gh_roots):
               "- GSO-<시나리오>-P03: 1인용 시나리오 문단. GSO-TOC-<쪽>: 시나리오 차례의 점선 줄 hub",
               "- FHF-3-2-Q04: 프로스트헤이븐 FAQ 질의응답. G2F-1-...: 글룸헤이븐 2판 FAQ",
               "- ICON-<이름>: 마크 노트. 이름을 아직 못 붙인 마크는 ICON-<해시16>", "",
+              "## 태그", "",
+              "- 문서 태그: gh-rulebook, gh-miniature-labels, gh-monster-ai, gh-solo, fh-faq, gh2e-faq, gh-mark",
+              "- 장 태그(gh-ch3, fhf-ch8 처럼 ID 앞자리의 장 번호)와 유형 태그(문단, 표-행, 그림, 질의응답 등)",
+              "- 검색 근거가 아닌 노트는 역할 태그와 search-skip 이 함께 붙음. 검색 index 를 만들 때 search-skip 노트를 빼면 됨",
+              "- role-nav: README, 색인, hub. role-asset: 마크 노트와 그림 노트. "
+              "role-answer-key: 몬스터 AI 문제의 정답과 해설",
+              "- role-fragment: 인용이 12자 이하이고 4글자 넘는 낱말이 없는 조각(hex 지도의 글자, 쪽 번호 따위)", "",
               "## codegraph 사용", "",
               "이 폴더를 루트로 색인함. 루트의 .codegraphignore 가 마크다운만 남기므로 코드 노드가 0개가 되어 "
               "문서 링크 그래프(doc 노드와 doc_link 연결선)가 자동으로 만들어짐.", "",

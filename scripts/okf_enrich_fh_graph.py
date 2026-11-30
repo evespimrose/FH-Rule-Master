@@ -19,6 +19,9 @@ WIKI = re.compile(r"\[\[([^\]|#^]+)\]\]")
 FENCE = re.compile(r"^```")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 KV = re.compile(r'^(\w+): "(.*)"$')
+WORD = re.compile(r"[A-Za-z가-힣]{4,}")
+# 인용이 이 길이 이하이고 4글자 넘는 낱말이 없으면 hex 지도 글자나 쪽 번호 같은 조각으로 봄
+FRAGMENT_MAX = 12
 
 # 상위 폴더 -> 문서 태그 (FAQ 폴더 이름은 build_faq 가 쓰는 pfx 소문자임)
 DOC_TAG = {"gh": "gh-rulebook", "labels": "gh-miniature-labels", "ai": "gh-monster-ai",
@@ -35,19 +38,37 @@ def unq(s):
     return s.replace('\\"', '"').replace("\\\\", "\\")
 
 
-def describe(body, title):
+def quote_text(body):
     for ln in body.split("\n"):
         if ln.startswith("> "):
             t = re.sub(r"\*\*|\[\[([^\]]*)\]\]", r"\1", ln[2:])
-            t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
-            break
-    else:
-        t = title
-    t = " ".join(t.split())
+            return " ".join(re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t).split())
+    return None
+
+
+def describe(body, title):
+    t = quote_text(body)
+    if t is None:
+        t = " ".join(title.split())
     return t if len(t) <= 100 else t[:99].rstrip() + "…"
 
 
-def make_tags(path, fm):
+def role_of(top, fm, body):
+    typ = fm.get("type", "")
+    if top == "marks" or (typ == "그림" and "![" in body):
+        return "asset"
+    if typ.endswith("허브") or typ == "색인":
+        return "nav"
+    if typ in ("정답", "해설"):
+        return "answer-key"
+    if top == "gh" and typ in ("문단", "표 행"):
+        q = quote_text(body) or ""
+        if len(q) <= FRAGMENT_MAX and not WORD.search(q):
+            return "fragment"
+    return None
+
+
+def make_tags(path, fm, body):
     rel = path.relative_to(ROOT)
     top = rel.parts[0].lower() if len(rel.parts) > 1 else "root"
     tags = [DOC_TAG.get(top, top)]
@@ -56,6 +77,9 @@ def make_tags(path, fm):
         tags.append(f"{CHAP[m.group(1)]}-ch{m.group(2)}")
     if fm.get("type"):
         tags.append(fm["type"].replace(" ", "-").replace("·", "-"))
+    role = role_of(top, fm, body)
+    if role:
+        tags += [f"role-{role}", "search-skip"]
     return tags
 
 
@@ -107,7 +131,7 @@ def main(apply=None, root=None):
         front = {k: v for k, v in fm.items() if k not in ("description", "tags", "resource")}
         head = [f"{k}: {yq(v)}" for k, v in front.items() if k != "source"]
         head.append(f"description: {yq(describe(body, fm.get('title', p.stem)))}")
-        head.append("tags: [" + ", ".join(make_tags(p, fm)) + "]")
+        head.append("tags: [" + ", ".join(make_tags(p, fm, body)) + "]")
         if "source" in fm:
             head.append(f"source: {yq(fm['source'])}")
             head.append(f"resource: {yq(fm['source'])}")
