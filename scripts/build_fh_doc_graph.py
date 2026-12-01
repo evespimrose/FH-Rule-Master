@@ -2,16 +2,19 @@
 """글룸헤이븐/프로스트헤이븐 규칙 원문을 codegraph docs 용 원자 노트 그래프로 분해함.
 
 사용법: python scripts/build_fh_doc_graph.py [--out <폴더>]
-입력: raw/ 의 PDF 4종(GH 룰북, 미니어처 라벨, 몬스터 AI, 1인용 시나리오)과 FAQ 마크다운 2종
+입력: raw/ 의 PDF 4종(GH 룰북, 미니어처 라벨, 몬스터 AI, 1인용 시나리오)과 FAQ 마크다운 2종,
+      마크의 한국어 이름 표(icon_names_ko.json)
 산출: --out 폴더(기본 wiki/)의 gh/, labels/, ai/, solo/, fhf/, g2f/, marks/, README.md, .codegraphignore
       위 일곱 하위 폴더는 돌릴 때마다 지우고 다시 만듦. 손으로 고친 노트가 있는 폴더를 --out 으로 주면 사라짐
 
 원문 글자와 그림·마크를 모두 담아 PDF 없이 읽히게 함. 원자 종류는 문단(P), 표 행(T), 그림(F),
 항목(I), 질의응답(Q), 정답(A), 해설(E), 마크(M) 임. 마크는 GH 룰북 Quick Guide 쪽에 실린 아이콘뿐이고
-(gh_icon_legend.py) 이름과 구분과 참조 쪽은 그 쪽의 글자를 따름. 본문 쪽에서 같은 아이콘이 쓰인 곳은
-원자가 링크하고 문단 속 아이콘 자리는 {이름} 으로 적음. 그 쪽에 없는 그림은 마크가 아님.
+(gh_icon_legend.py) 이름과 구분과 참조 쪽은 그 쪽의 글자를 따르고 한국어 이름은 icon_names_ko.json 에서 읽음.
+본문 쪽에서 같은 아이콘이 쓰인 곳은 원자가 링크하고 문단 속 아이콘 자리는 {이름} 으로 적음.
+그 쪽에 없는 그림은 마크가 아님.
 """
 import argparse
+import json
 import re
 import shutil
 import sys
@@ -33,6 +36,7 @@ AI_PDF = RAW / "Gloomhaven_Monster_AI_KR_ver2.pdf"
 SOLO_PDF = RAW / "글룸헤이븐_1인용_시나리오책자.pdf"
 FH_FAQ = RAW / "frosthaven-faq.md"
 GH2_FAQ = RAW / "gloomhaven2e-faq.md"
+ICON_NAMES_KO = RAW / "icon_names_ko.json"
 
 FH_URL = "https://cephalofairgames.github.io/frosthaven-faq/"
 GH2_URL = "https://cephalofairgames.github.io/gloomhaven2e-faq/"
@@ -416,13 +420,26 @@ def icon_owners(occs, boxes, tboxes, figs):
     return by_block, by_fig
 
 
+def load_icon_names(legend):
+    names = json.loads(ICON_NAMES_KO.read_text(encoding="utf-8"))
+    tokens = {icon.token for icon in legend}
+    unknown = sorted(names.keys() - tokens)
+    missing = sorted(tokens - {token for token, ko in names.items() if ko})
+    if unknown or missing:
+        raise RuntimeError(
+            f"{ICON_NAMES_KO.name} 이 Quick Guide 쪽과 맞지 않음. Quick Guide 에 없는 키: {', '.join(unknown) or '-'}. "
+            f"이름이 없는 아이콘: {', '.join(missing) or '-'}")
+    return names
+
+
 def gh_mark_records(legend_page, legend):
     # 마크는 Quick Guide 쪽에 실린 아이콘뿐임. 노트와 PNG 는 그 쪽의 이름과 그림으로 만듦
+    names = load_icon_names(legend)
     notes, used = {}, set()
     for icon in legend:
         ident = unique_id(f"ICON-{slug(icon.label.lower(), 24)}", used)
         rec = {"icon": icon, "id": ident, "name": NAMES.make(ident, ""), "title": f"마크: {icon.label}",
-               "uses": defaultdict(list)}
+               "ko": names[icon.token], "uses": defaultdict(list)}
         save_png(OUT / "marks" / "images" / f"{rec['name']}.png",
                  legend_page.get_pixmap(clip=icon.rect + (-2, -2, 2, 2), dpi=MARK_DPI))
         notes[icon.id] = rec
@@ -448,12 +465,12 @@ def write_gh_marks(notes, legend_no):
                  f"> {icon.section} 의 {icon.label}. 룰북 Quick Guide({legend_no}쪽)의 아이콘"
                  + (f", 참조 {', '.join(icon.refs)}." if icon.refs else "."),
                  "", f"![{safe_md(rec['title'])}](images/{rec['name']}.png)", "", "- 유형: 마크",
-                 f"- 구분: {icon.section}", f"- 본문 표기: {{{icon.token}}}"]
+                 f"- 구분: {icon.section}", f"- 본문 표기: {{{icon.token}}}", f"- 한국어 이름: {rec['ko']}"]
         if icon.refs:
             lines.append("- 룰북 참조: " + ", ".join(icon.refs))
         lines += mark_detail_lines(rec)
         front = {"title": rec["title"], "id": rec["id"], "type": "마크", "token": icon.token, "label": icon.label,
-                 "section": icon.section}
+                 "section": icon.section, "ko": rec["ko"]}
         if icon.refs:
             front["refs"] = ", ".join(icon.refs)
         front["source"] = f"{GH_DOC} Quick Guide p.{legend_no}"
@@ -462,14 +479,14 @@ def write_gh_marks(notes, legend_no):
 
 def write_gh_icon_index(notes, legend_no):
     lines = ["# ICON-INDEX 룰북 아이콘 색인", "",
-             f"> 룰북 Quick Guide({legend_no}쪽)에 실린 아이콘 {len(notes)}종의 이름과 구분과 참조 쪽. "
+             f"> 룰북 Quick Guide({legend_no}쪽)에 실린 아이콘 {len(notes)}종의 이름과 한국어 이름과 구분과 참조 쪽. "
              "본문에서 아이콘 자리는 {이름} 으로 적음.", "",
-             "| 마크 | 이름 | 본문 표기 | 구분 | 룰북 참조 | 쓰인 원자 수 | 노트 |",
-             "| --- | --- | --- | --- | --- | --- | --- |"]
+             "| 마크 | 이름 | 한국어 | 본문 표기 | 구분 | 룰북 참조 | 쓰인 원자 수 | 노트 |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for rec in notes.values():
         icon = rec["icon"]
         uses = " · ".join(f"{use} {len(rec['uses'][use])}" for use in USE_CAPTION if rec["uses"][use]) or "-"
-        lines.append(f"| ![{icon.label}](images/{rec['name']}.png) | {icon.label} | {{{icon.token}}} | "
+        lines.append(f"| ![{icon.label}](images/{rec['name']}.png) | {icon.label} | {rec['ko']} | {{{icon.token}}} | "
                      f"{icon.section} | {', '.join(icon.refs) or '-'} | {uses} | {link(rec['name'])} |")
     write(OUT / "marks" / "ICON-INDEX.md",
           {"title": "ICON-INDEX 룰북 아이콘 색인", "id": "ICON-INDEX", "type": "색인",
@@ -1112,6 +1129,7 @@ def write_root(st, gh_roots):
               "## 원자 규칙", "",
               "- 문단 원자는 원문 문단 하나, 표 행 원자는 표 한 행, 그림 원자는 그림과 그 그림 PNG 임.",
               f"- 마크는 룰북 Quick Guide 쪽에 실린 아이콘 {marks}종뿐이고 이름과 구분과 참조 쪽은 그 쪽의 글자임. "
+              "한국어 이름은 `raw/icon_names_ko.json` 에서 읽어 노트의 ko 와 ICON-INDEX 에 적음. "
               "그 쪽에 없는 그림(초상, 토큰, 쪽 바탕 따위)은 마크가 아님.",
               "- FAQ 원자는 질의응답 한 벌(Q) 또는 목록의 최상위 항목 하나(I) 또는 문단 하나(P) 임.",
               "- 인용(> 줄)은 원문 글자 그대로임. 문단 속 아이콘 자리만 콜아웃 글자({a}, {d} 따위), "
