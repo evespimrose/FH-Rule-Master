@@ -1,0 +1,36 @@
+---
+title: "GH-APX-Personal_Quests Personal Quests"
+id: "GH-APX-Personal_Quests"
+type: "절 허브"
+description: "Gloomhaven Rule Book (Gloomhaven Second Edition) 의 Personal Quests. 원문 72쪽. 원자 19개."
+tags: [gh-rulebook, 절-허브, role-nav, search-skip]
+source: "Gloomhaven Rule Book (Gloomhaven Second Edition) p.72"
+resource: "Gloomhaven Rule Book (Gloomhaven Second Edition) p.72"
+---
+# GH-APX-Personal_Quests Personal Quests
+
+> Gloomhaven Rule Book (Gloomhaven Second Edition) 의 Personal Quests. 원문 72쪽. 원자 19개.
+
+- 상위: [GH-APX-Gloomhaven_Official_FAQ_Non_Gloomhaven_Official_FAQ_Non_Spoiler](GH-APX-Gloomhaven_Official_FAQ_Non_Gloomhaven_Official_FAQ_Non_Spoiler.md)
+
+## 원자 (문서 순서)
+
+1. [GH-APX-Personal_Quests-P01_Personal_Quests](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P01_Personal_Quests.md) [문단] Personal Quests
+1. [GH-APX-Personal_Quests-P02_What_scenarios_are_considered_to_be_inside_Gloom](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P02_What_scenarios_are_considered_to_be_inside_Gloom.md) [문단] What scenarios are considered to be inside Gloomhaven? Any scenario marked on the zoomed-in inset i…
+1. [GH-APX-Personal_Quests-P03_What_scenarios_are_considered_to_be_inside_the](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P03_What_scenarios_are_considered_to_be_inside_the.md) [문단] What scenarios are considered to be inside the Dagger Forest? 3, 28, 29, 38, 43, 44, 48, 55, 56, 59…
+1. [GH-APX-Personal_Quests-P04_What_scenarios_are_considered_to_be_inside_the](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P04_What_scenarios_are_considered_to_be_inside_the.md) [문단] What scenarios are considered to be inside the Lingering Swamp? 19, 32, 45, 49, 61, 62, 68, and 79.
+1. [GH-APX-Personal_Quests-P05_What_scenarios_are_considered_to_be_inside_the](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P05_What_scenarios_are_considered_to_be_inside_the.md) [문단] What scenarios are considered to be inside the Watcher Mountains? 9, 13, 63, 65, 73, 76, 80, 82, an…
+1. [GH-APX-Personal_Quests-P06_What_scenarios_are_considered_to_be_inside_the](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P06_What_scenarios_are_considered_to_be_inside_the.md) [문단] What scenarios are considered to be inside the Copperneck Mountains? 7, 14, 15, 16, 24, 25, 33, 34,…
+1. [GH-APX-Personal_Quests-P07_What_scenarios_are_considered_to_be_inside_the](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P07_What_scenarios_are_considered_to_be_inside_the.md) [문단] What scenarios are considered to be inside the Misty Sea? 17, 30, 37, 47, 64, 70, 74, and 93.
+1. [GH-APX-Personal_Quests-P08_What_scenarios_are_considered_to_be_crypts_Any](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P08_What_scenarios_are_considered_to_be_crypts_Any.md) [문단] What scenarios are considered to be crypts? Any scenario with "crypt" in the title. 4, 5, 6, 19, an…
+1. [GH-APX-Personal_Quests-P09_If_I_have_to_kill_a_certain_number](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P09_If_I_have_to_kill_a_certain_number.md) [문단] If I have to kill a certain number of something, do I have to land the killing blow? Yes. You also…
+1. [GH-APX-Personal_Quests-P10_If_I_fulfill_the_conditions_of_my_personal](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P10_If_I_fulfill_the_conditions_of_my_personal.md) [문단] If I fulfill the conditions of my personal quest and then do something so that they are no longer f…
+1. [GH-APX-Personal_Quests-P11_For_quest_cards_510_513_521_526_and](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P11_For_quest_cards_510_513_521_526_and.md) [문단] For quest cards 510, 513, 521, 526, and 529, I have to fulfill some condition and then unlock a sce…
+1. [GH-APX-Personal_Quests-P12_For_quest_cards_510_521_522_526_528](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P12_For_quest_cards_510_521_522_526_528.md) [문단] For quest cards 510, 521, 522, 526, 528, and 529, do these have to be different scenarios? Yes.
+1. [GH-APX-Personal_Quests-P13_For_quest_card_514_can_I_experience_this](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P13_For_quest_card_514_can_I_experience_this.md) [문단] For quest card 514, can I experience this even if I am exhausted? Yes. Note that your own exhaustio…
+1. [GH-APX-Personal_Quests-P14_For_quest_card_515_and_520_do_I](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P14_For_quest_card_515_and_520_do_I.md) [문단] For quest card 515 and 520, do I have to that many monsters total or that many of each monster
+1. [GH-APX-Personal_Quests-P15_72_listed_That_many_monsters_total](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P15_72_listed_That_many_monsters_total.md) [문단] 72 listed? That many monsters total.
+1. [GH-APX-Personal_Quests-P16_For_quest_card_517_what_counts_as_different](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P16_For_quest_card_517_what_counts_as_different.md) [문단] For quest card 517, what counts as different monster types? Each monster stat card (the large squar…
+1. [GH-APX-Personal_Quests-P17_Do_random_scenarios_count_for_quest_card_518](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P17_Do_random_scenarios_count_for_quest_card_518.md) [문단] Do random scenarios count for quest card 518? Yes.
+1. [GH-APX-Personal_Quests-P18_For_quest_card_519_can_I_lose_progress](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P18_For_quest_card_519_can_I_lose_progress.md) [문단] For quest card 519, can I lose progress for this if I lose check marks through events? Do I gain pr…
+1. [GH-APX-Personal_Quests-P19_73](../atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Personal_Quests-P19_73.md) [문단] 73
