@@ -1,0 +1,16 @@
+---
+title: "G2F-11-I52 - 2026-07-15 - Crossed Swords Mastery question"
+id: "G2F-11-I52"
+type: "항목"
+description: "- 2026-07-15 - Crossed Swords Mastery question"
+tags: [gh2e-faq, g2f-ch11, 항목]
+source: "Official FAQ for Gloomhaven (2025) or Second Edition 11 Changelog (from release, v1.0 onwards)"
+resource: "Official FAQ for Gloomhaven (2025) or Second Edition 11 Changelog (from release, v1.0 onwards)"
+---
+# G2F-11-I52 - 2026-07-15 - Crossed Swords Mastery question
+
+> - 2026-07-15 - Crossed Swords Mastery question
+
+- 유형: 항목
+- 위치: [G2F-11_Changelog_from_release_v1_0_onwards](../../hubs/G2F-11_Changelog_from_release_v1_0_onwards.md) · 11 Changelog (from release, v1.0 onwards)
+- 앞 원자 [G2F-11-I51_2026_07_14_Crossover_Solo_scenario_loot_deck_in](G2F-11-I51_2026_07_14_Crossover_Solo_scenario_loot_deck_in.md) · 뒤 원자 [G2F-11-I53_2026_08_15_Sc29_clarification_small_note_on_Note](G2F-11-I53_2026_08_15_Sc29_clarification_small_note_on_Note.md)

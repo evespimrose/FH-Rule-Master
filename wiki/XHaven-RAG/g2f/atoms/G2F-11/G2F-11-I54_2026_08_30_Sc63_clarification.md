@@ -1,0 +1,16 @@
+---
+title: "G2F-11-I54 - 2026-08-30 - Sc63 clarification"
+id: "G2F-11-I54"
+type: "항목"
+description: "- 2026-08-30 - Sc63 clarification"
+tags: [gh2e-faq, g2f-ch11, 항목]
+source: "Official FAQ for Gloomhaven (2025) or Second Edition 11 Changelog (from release, v1.0 onwards)"
+resource: "Official FAQ for Gloomhaven (2025) or Second Edition 11 Changelog (from release, v1.0 onwards)"
+---
+# G2F-11-I54 - 2026-08-30 - Sc63 clarification
+
+> - 2026-08-30 - Sc63 clarification
+
+- 유형: 항목
+- 위치: [G2F-11_Changelog_from_release_v1_0_onwards](../../hubs/G2F-11_Changelog_from_release_v1_0_onwards.md) · 11 Changelog (from release, v1.0 onwards)
+- 앞 원자 [G2F-11-I53_2026_08_15_Sc29_clarification_small_note_on_Note](G2F-11-I53_2026_08_15_Sc29_clarification_small_note_on_Note.md) · 뒤 원자 [G2F-11-I55_2026_09_20_Added_Return_to_Top_navigation_button](G2F-11-I55_2026_09_20_Added_Return_to_Top_navigation_button.md)
