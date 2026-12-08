@@ -1,0 +1,236 @@
+{
+  "main": {
+    "id": "e6ee4028e8bfbcaf",
+    "type": "split",
+    "children": [
+      {
+        "id": "725aecc42dc90c22",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c88a8553028b3a31",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "graph",
+              "state": {},
+              "pinned": true,
+              "icon": "lucide-git-fork",
+              "title": "그래프 뷰"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "db436ca5af4299a1",
+    "type": "split",
+    "children": [
+      {
+        "id": "e83b742aa0d45557",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5a7161eb1bbc131b",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "파일 탐색기"
+            }
+          },
+          {
+            "id": "9545da6ed9555b57",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "검색"
+            }
+          },
+          {
+            "id": "cae9cddb9e9ee675",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "북마크"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "right": {
+    "id": "97f514e9506cf236",
+    "type": "split",
+    "children": [
+      {
+        "id": "e5e30ebcd17bd38b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6cc9af049f8298d2",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "백링크"
+            }
+          },
+          {
+            "id": "fe7620382fc7685d",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "나가는 링크"
+            }
+          },
+          {
+            "id": "1a27fbd9efc61e1a",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "태그"
+            }
+          },
+          {
+            "id": "916849b167b6906e",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "모든 속성"
+            }
+          },
+          {
+            "id": "2ade8273928654b7",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "개요"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:빠른 전환기 열기": false,
+      "graph:그래프 뷰 열기": false,
+      "canvas:새 캔버스 만들기": false,
+      "daily-notes:오늘의 일일 노트 열기": false,
+      "templates:템플릿 삽입": false,
+      "command-palette:명령어 팔레트 열기": false,
+      "bases:새 베이스 생성하기": false
+    }
+  },
+  "active": "c88a8553028b3a31",
+  "lastOpenFiles": [
+    "marks/ICON-range.md",
+    "solo/atoms/GSO-21-F01_지도_21쪽.md",
+    "marks/ICON-move.md",
+    "marks/ICON-stun.md",
+    "gh/hubs/GH-APX-Elemental_Infusions_Elemental_Infusions.md",
+    "g2f/atoms/G2F-2/G2F-2-Q01_General.md",
+    "solo/hubs/GSO-TOC-6_6.md",
+    "solo/hubs/GSO-TOC-4_4.md",
+    "solo/atoms/GSO-12-F01_지도_12쪽.md",
+    "solo/hubs/GSO-12_12.md",
+    "solo/hubs/GSO-16_16.md",
+    "fhf/hubs/FHF-INDEX.md",
+    "gh/atoms/GH-APX-Round_Overview/GH-APX-End_of_Round-P21_If_a_monster_ability_card_with_a.md",
+    "marks/ICON-shuffle_deck.md",
+    "fhf/atoms/FHF-0/FHF-0-P01_This_is_the_official_FAQ_for_Frosthaven_It_will.md",
+    "fhf/hubs/FHF-0_Introduction.md",
+    "solo/atoms/GSO-15-P01_자연을_거스르는_모욕.md",
+    "fhf/atoms/FHF-8-4/FHF-8-4-Q01_General_Rules_Updates_from_Second_Printing.md",
+    "gh/atoms/GH-APX-Game_Variant_Reduced_Randomn/GH-APX-Game_Variant_Reduced_Randomn-P11_A.md",
+    "gh/hubs/GH-APX-Game_Variant_Reduced_Randomn_Game_Variant_Reduced_Randomness.md",
+    "marks/ICON-heal.md",
+    "gh/atoms/GH-APX-Gloomhaven_Official_FAQ_Non/GH-APX-Player_Rules-P05_If_I_am_level_9_can_I_still.md",
+    "g2f/hubs/G2F-11_Changelog_from_release_v1_0_onwards.md",
+    "marks/ICON-bless.md",
+    "marks/ICON-invisibility.md",
+    "marks/ICON-initiative.md",
+    "gh/atoms/GH-APX-Finishing_a_Scenario",
+    "g2f/atoms/G2F-9-1",
+    "g2f/atoms/G2F-9",
+    "g2f/atoms/G2F-8-6",
+    "g2f/atoms/G2F-8-9",
+    "g2f/atoms/G2F-8-8",
+    "g2f/atoms/G2F-8-7",
+    "g2f/atoms/G2F-8-5",
+    "g2f/atoms/G2F-8-4",
+    "g2f/atoms/G2F-8-3",
+    "solo/images/GSO-9-F01_지도_9쪽.png",
+    "solo/images/GSO-5-F01_지도_5쪽.png",
+    "solo/images/GSO-8-F01_지도_8쪽.png",
+    "solo/images/GSO-7-F01_지도_7쪽.png",
+    "solo/images/GSO-6-F01_지도_6쪽.png",
+    "solo/images/GSO-4-F01_지도_4쪽.png",
+    "solo/images/GSO-23-F01_지도_23쪽.png",
+    "solo/images/GSO-3-F01_지도_3쪽.png",
+    "solo/images/GSO-22-F01_지도_22쪽.png",
+    "solo/images/GSO-21-F01_지도_21쪽.png"
+  ]
+}

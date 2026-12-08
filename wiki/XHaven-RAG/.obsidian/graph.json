@@ -1,0 +1,128 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "tag:#마크",
+      "color": {
+        "a": 1,
+        "rgb": 6356318
+      }
+    },
+    {
+      "query": "tag:#장-허브",
+      "color": {
+        "a": 1,
+        "rgb": 14264400
+      }
+    },
+    {
+      "query": "tag:#절-허브",
+      "color": {
+        "a": 1,
+        "rgb": 14264400
+      }
+    },
+    {
+      "query": "tag:#문제-허브",
+      "color": {
+        "a": 1,
+        "rgb": 14264400
+      }
+    },
+    {
+      "query": "tag:#묶음-허브",
+      "color": {
+        "a": 1,
+        "rgb": 14264400
+      }
+    },
+    {
+      "query": "tag:#시나리오-허브",
+      "color": {
+        "a": 1,
+        "rgb": 14264400
+      }
+    },
+    {
+      "query": "tag:#색인",
+      "color": {
+        "a": 1,
+        "rgb": 14264400
+      }
+    },
+    {
+      "query": "tag:#문단",
+      "color": {
+        "a": 1,
+        "rgb": 10000536
+      }
+    },
+    {
+      "query": "tag:#질의응답",
+      "color": {
+        "a": 1,
+        "rgb": 4621253
+      }
+    },
+    {
+      "query": "tag:#표-행",
+      "color": {
+        "a": 1,
+        "rgb": 3787196
+      }
+    },
+    {
+      "query": "tag:#그림",
+      "color": {
+        "a": 1,
+        "rgb": 11183866
+      }
+    },
+    {
+      "query": "tag:#밑판-라벨",
+      "color": {
+        "a": 1,
+        "rgb": 11183866
+      }
+    },
+    {
+      "query": "tag:#항목",
+      "color": {
+        "a": 1,
+        "rgb": 11101088
+      }
+    },
+    {
+      "query": "tag:#정답",
+      "color": {
+        "a": 1,
+        "rgb": 11101088
+      }
+    },
+    {
+      "query": "tag:#해설",
+      "color": {
+        "a": 1,
+        "rgb": 11101088
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.09392927902846793,
+  "close": false
+}
