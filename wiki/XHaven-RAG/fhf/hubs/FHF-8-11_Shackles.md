@@ -1,0 +1,33 @@
+---
+title: "FHF-8-11 “Shackles”"
+id: "FHF-8-11"
+type: "절 허브"
+description: "Official FAQ for Frosthaven 의 8.11 “Shackles”. 원자 16개."
+tags: [fh-faq, fhf-ch8, 절-허브, role-nav, search-skip]
+source: "Official FAQ for Frosthaven"
+resource: "Official FAQ for Frosthaven"
+---
+# FHF-8-11 “Shackles”
+
+> Official FAQ for Frosthaven 의 8.11 “Shackles”. 원자 16개.
+
+- 상위: [FHF-8_Characters](FHF-8_Characters.md)
+
+## 원자 (문서 순서)
+
+1. [FHF-8-11-Q01_Shackles_Spoilers](../atoms/FHF-8-11/FHF-8-11-Q01_Shackles_Spoilers.md) [질의응답] Shackles Spoilers
+1. [FHF-8-11-P02_For_convenience_I_am_repeating_here_questions_fr](../atoms/FHF-8-11/FHF-8-11-P02_For_convenience_I_am_repeating_here_questions_fr.md) [문단] For convenience, I am repeating, here, questions from [Section 5.2] (#page_52) a…
+1. [FHF-8-11-Q03_I_have_an_ability_that_references_the_damage_a_m](../atoms/FHF-8-11/FHF-8-11-Q03_I_have_an_ability_that_references_the_damage_a_m.md) [질의응답] I have an ability that references the damage a monster or I have "suffered." Is this the total dama…
+1. [FHF-8-11-Q04_I_have_an_ability_which_refers_to_the_damage_a_f](../atoms/FHF-8-11/FHF-8-11-Q04_I_have_an_ability_which_refers_to_the_damage_a_f.md) [질의응답] I have an ability which refers to the damage a figure "would suffer." Is this likewise capped by th…
+1. [FHF-8-11-Q05_Can_I_target_a_figure_immune_to_a_negative_condi](../atoms/FHF-8-11/FHF-8-11-Q05_Can_I_target_a_figure_immune_to_a_negative_condi.md) [질의응답] Can I target a figure immune to a negative condition with an ability like Shared Affliction (bot) w…
+1. [FHF-8-11-Q06_If_I_use_Blood_Ritual_s_bottom_loss_would_abilit](../atoms/FHF-8-11/FHF-8-11-Q06_If_I_use_Blood_Ritual_s_bottom_loss_would_abilit.md) [질의응답] If I use Blood Ritual’s bottom loss, would abilities that require self-inflicting conditions (like…
+1. [FHF-8-11-Q07_If_I_have_an_ability_that_says_I_cannot_remove_m](../atoms/FHF-8-11/FHF-8-11-Q07_If_I_have_an_ability_that_says_I_cannot_remove_m.md) [질의응답] If I have an ability that says I cannot remove my negative conditions (ex: Delayed Malady, bot), am…
+1. [FHF-8-11-Q08_Line_of_Transference_1_top_If_I_turn_this_into_a](../atoms/FHF-8-11/FHF-8-11-Q08_Line_of_Transference_1_top_If_I_turn_this_into_a.md) [질의응답] Line of Transference (1, top) - If I turn this into a multi-target attack, what happens?
+1. [FHF-8-11-Q09_Line_of_Transference_1_top_If_I_am_muddled_will](../atoms/FHF-8-11/FHF-8-11-Q09_Line_of_Transference_1_top_If_I_am_muddled_will.md) [질의응답] Line of Transference (1, top) - If I am muddled, will the muddle be removed before or after the att…
+1. [FHF-8-11-Q10_Delayed_Malady_1_bot_How_does_the_timing_on_this](../atoms/FHF-8-11/FHF-8-11-Q10_Delayed_Malady_1_bot_How_does_the_timing_on_this.md) [질의응답] Delayed Malady (1, bot) - How does the timing on this work, exactly? If I dismiss this persistent,…
+1. [FHF-8-11-Q11_Delayed_Malady_1_bot_How_does_this_interact_with](../atoms/FHF-8-11/FHF-8-11-Q11_Delayed_Malady_1_bot_How_does_this_interact_with.md) [질의응답] Delayed Malady (1, bot) - How does this interact with Curses?
+1. [FHF-8-11-Q12_Blood_Ritual_1_bot_is_the_condition_still_consid](../atoms/FHF-8-11/FHF-8-11-Q12_Blood_Ritual_1_bot_is_the_condition_still_consid.md) [질의응답] Blood Ritual (1, bot) - is the condition still considered caused by the monster who performed the a…
+1. [FHF-8-11-Q13_Burned_at_Both_Ends_3_and_Chained_by_Spite_5_If](../atoms/FHF-8-11/FHF-8-11-Q13_Burned_at_Both_Ends_3_and_Chained_by_Spite_5_If.md) [질의응답] Burned at Both Ends (3) and Chained by Spite (5) - If I'm brittled or warded, how much damage does…
+1. [FHF-8-11-Q14_Reprisal_3_top](../atoms/FHF-8-11/FHF-8-11-Q14_Reprisal_3_top.md) [질의응답] Reprisal (3), top
+1. [FHF-8-11-Q15_Wracked_with_Pain_8_top_Can_I_skip_the_Wound](../atoms/FHF-8-11/FHF-8-11-Q15_Wracked_with_Pain_8_top_Can_I_skip_the_Wound.md) [질의응답] Wracked with Pain (8), top - Can I skip the Wound?
+1. [FHF-8-11-Q16_The_End_of_Everything_9_top_Do_I_still_have_my_c](../atoms/FHF-8-11/FHF-8-11-Q16_The_End_of_Everything_9_top_Do_I_still_have_my_c.md) [질의응답] The End of Everything (9), top - Do I still have my conditions when I make these attacks?

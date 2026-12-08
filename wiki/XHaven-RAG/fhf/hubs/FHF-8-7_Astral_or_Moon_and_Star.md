@@ -1,0 +1,29 @@
+---
+title: "FHF-8-7 “Astral” or “Moon and Star”"
+id: "FHF-8-7"
+type: "절 허브"
+description: "Official FAQ for Frosthaven 의 8.7 “Astral” or “Moon and Star”. 원자 12개."
+tags: [fh-faq, fhf-ch8, 절-허브, role-nav, search-skip]
+source: "Official FAQ for Frosthaven"
+resource: "Official FAQ for Frosthaven"
+---
+# FHF-8-7 “Astral” or “Moon and Star”
+
+> Official FAQ for Frosthaven 의 8.7 “Astral” or “Moon and Star”. 원자 12개.
+
+- 상위: [FHF-8_Characters](FHF-8_Characters.md)
+
+## 원자 (문서 순서)
+
+1. [FHF-8-7-Q01_Astral_Spoilers](../atoms/FHF-8-7/FHF-8-7-Q01_Astral_Spoilers.md) [질의응답] Astral Spoilers
+1. [FHF-8-7-Q02_Can_you_explain_how_Infusions_work](../atoms/FHF-8-7/FHF-8-7-Q02_Can_you_explain_how_Infusions_work.md) [질의응답] Can you explain how Infusions work?
+1. [FHF-8-7-P03_The_trigger_ability_if_there_is_one_is_performed](../atoms/FHF-8-7/FHF-8-7-P03_The_trigger_ability_if_there_is_one_is_performed.md) [문단] The trigger ability, if there is one, is performed immediately on playing the I…
+1. [FHF-8-7-P04_As_an_example_I_want_to_play_Boon_of_the_Tempest](../atoms/FHF-8-7/FHF-8-7-P04_As_an_example_I_want_to_play_Boon_of_the_Tempest.md) [문단] As an example, I want to play Boon of the Tempest. I consume Wind and any other…
+1. [FHF-8-7-P05_If_later_I_play_Caress_of_the_Night_consuming_Da](../atoms/FHF-8-7/FHF-8-7-P05_If_later_I_play_Caress_of_the_Night_consuming_Da.md) [문단] If, later, I play Caress of the Night (consuming Dark and any other element), I…
+1. [FHF-8-7-Q06_If_I_pay_the_element_cost_on_an_active_Infusion](../atoms/FHF-8-7/FHF-8-7-Q06_If_I_pay_the_element_cost_on_an_active_Infusion.md) [질의응답] If I pay the element cost on an active Infusion on a later turn, can I use its activated ability ag…
+1. [FHF-8-7-Q07_If_I_have_both_Propulsive_Tailwind_6_and_Boon_of](../atoms/FHF-8-7/FHF-8-7-Q07_If_I_have_both_Propulsive_Tailwind_6_and_Boon_of.md) [질의응답] If I have both Propulsive Tailwind (6) and Boon of the Tempest (1) active, can I resolve the Push/I…
+1. [FHF-8-7-Q08_If_my_Summon_is_gaining_the_benefit_from_Propuls](../atoms/FHF-8-7/FHF-8-7-Q08_If_my_Summon_is_gaining_the_benefit_from_Propuls.md) [질의응답] If my Summon is gaining the benefit from Propulsive Tailwind, who controls the extra movement from…
+1. [FHF-8-7-Q09_The_Animated_Claymore_from_Imbue_with_Life_X_say](../atoms/FHF-8-7/FHF-8-7-Q09_The_Animated_Claymore_from_Imbue_with_Life_X_say.md) [질의응답] The Animated Claymore from Imbue with Life (X) says it is affected by all your active Infusions. Do…
+1. [FHF-8-7-Q10_How_is_the_Curse_effect_from_Coalescing_Darkness](../atoms/FHF-8-7/FHF-8-7-Q10_How_is_the_Curse_effect_from_Coalescing_Darkness.md) [질의응답] How is the Curse effect from Coalescing Darkness (4, top) timed? Is it before or after my retaliate…
+1. [FHF-8-7-Q11_Shackles](../atoms/FHF-8-7/FHF-8-7-Q11_Shackles.md) [질의응답] Shackles
+1. [FHF-8-7-Q12_What_happens_if_I_have_my_Animated_Claymore_summ](../atoms/FHF-8-7/FHF-8-7-Q12_What_happens_if_I_have_my_Animated_Claymore_summ.md) [질의응답] What happens if I have my Animated Claymore summoned from Imbue with Life (top) and my Shackles all…
